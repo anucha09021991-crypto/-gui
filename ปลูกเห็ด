@@ -1,0 +1,197 @@
+-- [[ สคริปต์ GUI ปลูกเห็ด (รวมฟังก์ชันทั้งหมด) - Rayfield UI ]] --
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "🍄 ปลูกเห็ด",
+   LoadingTitle = "กำลังโหลดระบบปลูกเห็ด...",
+   LoadingSubtitle = "by AI Assistant",
+   ConfigurationSaving = { Enabled = false },
+   KeySystem = false
+})
+
+----------------------------------------------------------------
+-- 1. แท็บเมล็ด (🌱 เมล็ด)
+----------------------------------------------------------------
+local SeedTab = Window:CreateTab("🌱 เมล็ด", 4483362458)
+
+local AutoBuyGalaxySeed = false
+local AutoBuyCandySeed = false
+
+-- === Galaxy Cap Seed ===
+SeedTab:CreateSection("✨ Galaxy Cap Seed")
+
+SeedTab:CreateButton({
+   Name = "ซื้อ Galaxy Cap Seed (1 ครั้ง)",
+   Callback = function()
+      local args = { "Galaxy Cap Seed", 0 }
+      game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+   end,
+})
+
+SeedTab:CreateToggle({
+   Name = "ซื้อ Galaxy Cap Seed อัตโนมัติ",
+   CurrentValue = false,
+   Flag = "Toggle_GalaxySeed_Auto",
+   Callback = function(Value)
+      AutoBuyGalaxySeed = Value
+      task.spawn(function()
+         while AutoBuyGalaxySeed do
+            local args = { "Galaxy Cap Seed", 0 }
+            game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+            task.wait(0.5)
+         end
+      end)
+   end,
+})
+
+-- === Candy Puff Seed ===
+SeedTab:CreateSection("🍬 Candy Puff Seed")
+
+SeedTab:CreateButton({
+   Name = "ซื้อ Candy Puff Seed (1 ครั้ง)",
+   Callback = function()
+      local args = { "Candy Puff Seed", 0 }
+      game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+   end,
+})
+
+SeedTab:CreateToggle({
+   Name = "ซื้อ Candy Puff Seed อัตโนมัติ",
+   CurrentValue = false,
+   Flag = "Toggle_CandySeed_Auto",
+   Callback = function(Value)
+      AutoBuyCandySeed = Value
+      task.spawn(function()
+         while AutoBuyCandySeed do
+            local args = { "Candy Puff Seed", 0 }
+            game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+            task.wait(0.5)
+         end
+      end)
+   end,
+})
+
+----------------------------------------------------------------
+-- 2. แท็บน้ำ (💧 น้ำ)
+----------------------------------------------------------------
+local WaterTab = Window:CreateTab("💧 น้ำ", 4483362458)
+
+local AutoBuyWater = false
+
+WaterTab:CreateButton({
+   Name = "ซื้อ Growth Booster (1 ครั้ง)",
+   Callback = function()
+      local args = { "Growth Booster", 0 }
+      game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+   end,
+})
+
+WaterTab:CreateToggle({
+   Name = "ซื้อ Growth Booster อัตโนมัติ",
+   CurrentValue = false,
+   Flag = "Toggle_Water_Auto",
+   Callback = function(Value)
+      AutoBuyWater = Value
+      task.spawn(function()
+         while AutoBuyWater do
+            local args = { "Growth Booster", 0 }
+            game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+            task.wait(0.5)
+         end
+      end)
+   end,
+})
+
+----------------------------------------------------------------
+-- 3. แท็บวางน้ำอัตโนมัติ (🤖 วางน้ำอัตโนมัติ)
+----------------------------------------------------------------
+local AutoTab = Window:CreateTab("🤖 วางน้ำอัตโนมัติ", 4483362458)
+
+local AutoLeft = false
+local AutoRight = false
+
+local leftPositions = {
+   Vector3.new(-118.98921203613281, 1.0199999809265137, 147.1882781982422),
+   Vector3.new(-125.00916290283203, 1.0199999809265137, 146.7436981201172),
+   Vector3.new(-125.74516296386719, 1.0199999809265137, 141.42872619628906),
+   Vector3.new(-115.84953308105469, 1.0199999809265137, 140.55120849609375)
+}
+
+local rightPositions = {
+   Vector3.new(-151.37399291992188, 1.0199999809265137, 147.73263549804688),
+   Vector3.new(-156.33541870117188, 1.0199999809265137, 144.88397216796875),
+   Vector3.new(-163.0013885498047, 1.0199999809265137, 144.5875244140625),
+   Vector3.new(-156.3151397705078, 1.0199999809265137, 139.0194091796875),
+   Vector3.new(-163.99420166015625, 1.0199999809265137, 139.2584228515625)
+}
+
+-- วางน้ำฝั่งซ้าย
+AutoTab:CreateToggle({
+   Name = "วางน้ำอัตโนมัติ (ฝั่งซ้าย)",
+   CurrentValue = false,
+   Flag = "Toggle_LeftWater",
+   Callback = function(Value)
+      AutoLeft = Value
+      task.spawn(function()
+         while AutoLeft do
+            for _, pos in ipairs(leftPositions) do
+               if not AutoLeft then break end
+               local args = { pos, "Growth Booster" }
+               game:GetService("ReplicatedStorage"):WaitForChild("BoosterUsedRequest"):FireServer(unpack(args))
+               task.wait(0.2)
+            end
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+-- วางน้ำฝั่งขวา
+AutoTab:CreateToggle({
+   Name = "วางน้ำอัตโนมัติ (ฝั่งขวา)",
+   CurrentValue = false,
+   Flag = "Toggle_RightWater",
+   Callback = function(Value)
+      AutoRight = Value
+      task.spawn(function()
+         while AutoRight do
+            for _, pos in ipairs(rightPositions) do
+               if not AutoRight then break end
+               local args = { pos, "Growth Booster" }
+               game:GetService("ReplicatedStorage"):WaitForChild("BoosterUsedRequest"):FireServer(unpack(args))
+               task.wait(0.2)
+            end
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+----------------------------------------------------------------
+-- 4. แท็บสุ่มไข่ (🥚 สุ่มไข่)
+----------------------------------------------------------------
+local EggTab = Window:CreateTab("🥚 สุ่มไข่", 4483362458)
+
+EggTab:CreateButton({
+   Name = "🥚 สุ่มไข่ 1 ครั้ง",
+   Callback = function()
+      local args = { 1 }
+      game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+   end,
+})
+
+EggTab:CreateButton({
+   Name = "🥚🥚🥚 สุ่มไข่ 3 ครั้ง",
+   Callback = function()
+      local args = { 3 }
+      game:GetService("ReplicatedStorage"):WaitForChild("PetShopRemotes"):WaitForChild("BuyEggWithCoins"):FireServer(unpack(args))
+   end,
+})
+
+----------------------------------------------------------------
+Rayfield:Notify({
+   Title = "สำเร็จ!",
+   Content = "โหลดเมนูรวมระบบทั้งหมด เรียบร้อยแล้ว",
+   Duration = 3,
+   Image = 4483362458,
+})
